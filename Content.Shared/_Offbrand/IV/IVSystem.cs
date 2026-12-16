@@ -143,9 +143,9 @@ public sealed partial class IVSystem : EntitySystem
 
     private void TickIV(Entity<IVSourceComponent> source, Entity<IVTargetComponent, BloodstreamComponent> target)
     {
-        if (!_ivTargetQuery.Resolve(target, ref target.Comp1)
-            || !_bloodstreamQuery.Resolve(target, ref target.Comp2))
-            return;
+        // if (!_ivTargetQuery.Resolve(target, ref target.Comp1)
+        //    || !_bloodstreamQuery.Resolve(target, ref target.Comp2))
+        //    return;
 
         if (_itemSlots.GetItemOrNull(source.Owner, source.Comp.SlotName) is not { } contained)
             return;
@@ -286,7 +286,7 @@ public sealed partial class IVSystem : EntitySystem
         if (!Resolve(source.Owner, ref source.Comp) || !Resolve(target, ref target.Comp) || source.Comp.IVTarget is not null || target.Comp.IVSource is not null)
             return;
 
-        if (_itemSlots.GetItemOrNull(source, source.Comp.SlotName) is not { } contained)
+        if (_itemSlots.GetItemOrNull(source.Owner, source.Comp.SlotName) is not { } contained)
         {
             _popup.PopupPredictedCursor(Loc.GetString(source.Comp.NoBagInserted), user);
             return;

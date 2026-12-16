@@ -15,13 +15,28 @@ namespace Content.Shared.Examine
 
             public readonly bool GetVerbs;
 
-            public RequestExamineInfoMessage(NetEntity netEntity, int id, bool getVerbs=false)
+            public RequestExamineInfoMessage(NetEntity netEntity, int id, bool getVerbs = false)
             {
                 NetEntity = netEntity;
                 Id = id;
                 GetVerbs = getVerbs;
             }
         }
+
+        // Begin Offbrand - examine elaboration
+        [Serializable, NetSerializable]
+        public sealed class ElaborateExamineTooltipMessage : EntityEventArgs
+        {
+            public readonly Enum Key;
+            public readonly FormattedMessage Message;
+
+            public ElaborateExamineTooltipMessage(Enum key, FormattedMessage message)
+            {
+                Key = key;
+                Message = message;
+            }
+        }
+        // End Offbrand - examine elaboration
 
         [Serializable, NetSerializable]
         public sealed class ExamineInfoResponseMessage : EntityEventArgs

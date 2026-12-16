@@ -14,7 +14,7 @@ public sealed partial class BrainDamageThresholdsSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<BrainDamageThresholdsComponent, UpdateMobState>(OnUpdateMobState);
+        SubscribeLocalEvent<BrainDamageThresholdsComponent, MobStateChangedEvent>(OnUpdateMobState);
         SubscribeLocalEvent<BrainDamageThresholdsComponent, ComponentShutdown>(OnShutdown);
     }
 
@@ -54,7 +54,7 @@ public sealed partial class BrainDamageThresholdsSystem : EntitySystem
 
         ent.Comp.CurrentState = state;
         Dirty(ent);
-        _mobState.UpdateMobState(ent);
+        _mobState.ChangeMobState(ent, state);
     }
 
     public void OnAfterBrainDamageChanged(Entity<BrainDamageThresholdsComponent?> ent, Entity<DamageableOrganComponent, OxygenatableOrganComponent> organ)
@@ -105,9 +105,9 @@ public sealed partial class BrainDamageThresholdsSystem : EntitySystem
         RaiseLocalEvent(ent, ref overlays, true);
     }
 
-    private void OnUpdateMobState(Entity<BrainDamageThresholdsComponent> ent, ref UpdateMobState args)
+    private void OnUpdateMobState(Entity<BrainDamageThresholdsComponent> ent, ref MobStateChangedEvent args)
     {
-        args.State = ThresholdHelpers.Max(ent.Comp.CurrentState, args.State);
+        args.NewMobState = ThresholdHelpers.Max(ent.Comp.CurrentState, args.OldMobState);
 
         var overlays = new PotentiallyUpdateDamageOverlayEvent(ent);
         RaiseLocalEvent(ent, ref overlays, true);

@@ -19,7 +19,7 @@ public sealed partial class ShockThresholdsSystem : EntitySystem
 
         SubscribeLocalEvent<ShockThresholdsComponent, AfterShockChangeEvent>(OnAfterShockChange);
         SubscribeLocalEvent<ShockThresholdsComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<ShockThresholdsComponent, UpdateMobState>(OnUpdateMobState);
+        SubscribeLocalEvent<ShockThresholdsComponent, MobStateChangedEvent>(OnUpdateMobState);
     }
 
     private void OnShutdown(Entity<ShockThresholdsComponent> ent, ref ComponentShutdown args)
@@ -54,7 +54,7 @@ public sealed partial class ShockThresholdsSystem : EntitySystem
 
         ent.Comp.CurrentMobState = state;
         Dirty(ent);
-        _mobState.UpdateMobState(ent);
+        _mobState.ChangeMobState(ent, state);
     }
 
     private void OnAfterShockChange(Entity<ShockThresholdsComponent> ent, ref AfterShockChangeEvent args)
@@ -72,9 +72,9 @@ public sealed partial class ShockThresholdsSystem : EntitySystem
         return ent.Comp.CurrentThresholdState == ent.Comp.Thresholds.Last().Value;
     }
 
-    private void OnUpdateMobState(Entity<ShockThresholdsComponent> ent, ref UpdateMobState args)
+    private void OnUpdateMobState(Entity<ShockThresholdsComponent> ent, ref MobStateChangedEvent args)
     {
-        args.State = ThresholdHelpers.Max(ent.Comp.CurrentMobState, args.State);
+        args.NewMobState = ThresholdHelpers.Max(ent.Comp.CurrentMobState, args.OldMobState);
 
         var overlays = new PotentiallyUpdateDamageOverlayEvent(ent);
         RaiseLocalEvent(ent, ref overlays, true);

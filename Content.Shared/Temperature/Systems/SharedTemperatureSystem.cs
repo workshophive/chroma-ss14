@@ -54,7 +54,7 @@ public abstract partial class SharedTemperatureSystem : EntitySystem
         entity.Comp.HeatCapacity = args.NewMass * entity.Comp.SpecificHeat;
     }
 
-    private void OnTemperatureChanged(Entity<TemperatureSpeedComponent> ent, ref TemperatureChangedEvent args)
+    public void OnTemperatureChanged(Entity<TemperatureSpeedComponent> ent, ref TemperatureChangedEvent args)
     {
         foreach (var (threshold, modifier) in ent.Comp.Thresholds)
         {

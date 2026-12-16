@@ -18,7 +18,9 @@
   id: OrganBase
   name: organ
   abstract: true
-  parent: BaseItem
+  parent:
+  - BaseItem
+  - BaseSpeciesLayers # Offbrand - layers
   components:
   - type: Organ
 
@@ -47,6 +49,8 @@
   - OrganBase
   - OrganBaseParent
   - OrganBaseChildExternal
+  - OffbrandOrganWoundableLarge # Offbrand
+  - OffbrandOrganWoundableTorso # Offbrand
   id: OrganBaseTorso
   name: torso
   abstract: true
@@ -75,6 +79,8 @@
   - OrganBase
   - OrganBaseParent
   - OrganBaseChildExternal
+  - OffbrandOrganWoundableMedium # Offbrand
+  - OffbrandOrganWoundableHead # Offbrand
   id: OrganBaseHead
   name: head
   abstract: true
@@ -108,6 +114,8 @@
   - OrganBase
   - OrganBaseParent
   - OrganBaseChildExternal
+  - OffbrandOrganWoundableMedium # Offbrand
+  - OffbrandOrganWoundableArmLeft # Offbrand
   id: OrganBaseArmLeft
   name: left arm
   abstract: true
@@ -130,6 +138,8 @@
   - OrganBase
   - OrganBaseParent
   - OrganBaseChildExternal
+  - OffbrandOrganWoundableMedium # Offbrand
+  - OffbrandOrganWoundableArmRight # Offbrand
   id: OrganBaseArmRight
   name: right arm
   abstract: true
@@ -151,6 +161,8 @@
   parent:
   - OrganBase
   - OrganBaseChildExternal
+  - OffbrandOrganWoundableSmall # Offbrand
+  - OffbrandOrganWoundableHandLeft
   id: OrganBaseHandLeft
   name: left hand
   abstract: true
@@ -176,6 +188,8 @@
   parent:
   - OrganBase
   - OrganBaseChildExternal
+  - OffbrandOrganWoundableSmall # Offbrand
+  - OffbrandOrganWoundableHandRight
   id: OrganBaseHandRight
   name: right hand
   abstract: true
@@ -202,6 +216,8 @@
   - OrganBase
   - OrganBaseParent
   - OrganBaseChildExternal
+  - OffbrandOrganWoundableMedium # Offbrand
+  - OffbrandOrganWoundableLegLeft
   id: OrganBaseLegLeft
   name: left leg
   abstract: true
@@ -224,6 +240,8 @@
   - OrganBase
   - OrganBaseParent
   - OrganBaseChildExternal
+  - OffbrandOrganWoundableMedium # Offbrand
+  - OffbrandOrganWoundableLegRight
   id: OrganBaseLegRight
   name: right leg
   abstract: true
@@ -245,6 +263,8 @@
   parent:
   - OrganBase
   - OrganBaseChildExternal
+  - OffbrandOrganWoundableSmall # Offbrand
+  - OffbrandOrganWoundableFootLeft
   id: OrganBaseFootLeft
   name: left foot
   abstract: true
@@ -266,6 +286,8 @@
   parent:
   - OrganBase
   - OrganBaseChildExternal
+  - OffbrandOrganWoundableSmall # Offbrand
+  - OffbrandOrganWoundableFootRight
   id: OrganBaseFootRight
   name: right foot
   abstract: true
@@ -287,6 +309,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OffbrandOrganBaseBrain
   id: OrganBaseBrain
   name: brain
   abstract: true
@@ -322,6 +345,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OffbrandOrganBaseEyes
   id: OrganBaseEyes
   name: eyes
   abstract: true
@@ -348,6 +372,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OffbrandOrganBaseTongue
   id: OrganBaseTongue
   name: tongue
   abstract: true
@@ -363,6 +388,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OffbrandOrganBaseAppendix
   id: OrganBaseAppendix
   name: appendix
   abstract: true
@@ -378,6 +404,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OffbrandOrganBaseEars
   id: OrganBaseEars
   name: ears
   abstract: true
@@ -393,6 +420,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OffbrandOrganBaseLungs
   id: OrganBaseLungs
   name: lungs
   abstract: true
@@ -428,6 +456,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OffbrandOrganBaseHeart
   id: OrganBaseHeart
   name: heart
   abstract: true
@@ -446,6 +475,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OffbrandOrganBaseStomach
   id: OrganBaseStomach
   name: stomach
   abstract: true
@@ -480,6 +510,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OffbrandOrganBaseLiver
   id: OrganBaseLiver
   name: liver
   abstract: true
@@ -500,6 +531,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OffbrandOrganBaseKidneys
   id: OrganBaseKidneys
   name: kidneys
   abstract: true

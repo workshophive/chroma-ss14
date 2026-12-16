@@ -521,6 +521,19 @@ public sealed partial class BloodstreamSystem : EntitySystem
         return true;
     }
 
+    // Begin Offbrand
+    public float EffectiveBleedLevel(Entity<BloodstreamComponent> ent)
+    {
+        var evt = new Content.Shared._Offbrand.Wounds.GetBleedLevelEvent(ent.Comp.BleedAmount);
+        RaiseLocalEvent(ent, ref evt);
+
+        var modifiers = new Content.Shared._Offbrand.Wounds.ModifyBleedLevelEvent(evt.BleedLevel);
+        RaiseLocalEvent(ent, ref modifiers);
+
+        return modifiers.BleedLevel;
+    }
+    // End Offbrand
+
     /// <summary>
     /// Tries to make an entity bleed more or less.
     /// </summary>
@@ -534,13 +547,17 @@ public sealed partial class BloodstreamSystem : EntitySystem
 
         DirtyField(ent, ent.Comp, nameof(BloodstreamComponent.BleedAmount));
 
-        if (ent.Comp.BleedAmount == 0)
+        // Begin Offbrand
+        var bleedLevel = EffectiveBleedLevel((ent, ent.Comp));
+
+        if (bleedLevel == 0)
             _alertsSystem.ClearAlert(ent.Owner, ent.Comp.BleedingAlert);
         else
         {
-            var severity = (short)Math.Clamp(Math.Round(ent.Comp.BleedAmount, MidpointRounding.ToZero), 0, 10);
+            var severity = (short)Math.Clamp(Math.Round(bleedLevel, MidpointRounding.ToZero), 0, 10);
             _alertsSystem.ShowAlert(ent.Owner, ent.Comp.BleedingAlert, severity);
         }
+        // End Offbrand
 
         return true;
     }

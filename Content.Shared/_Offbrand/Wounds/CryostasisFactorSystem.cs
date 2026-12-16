@@ -10,12 +10,13 @@ namespace Content.Shared._Offbrand.Wounds;
 public sealed partial class CryostasisFactorSystem : EntitySystem
 {
     [Dependency] private MetabolizerSystem _metabolizer = default!;
+    [Dependency] private TemperatureEvents _tempEvents = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<CryostasisFactorComponent, OnTemperatureChangeEvent>(OnTemperatureChange);
+        SubscribeLocalEvent<CryostasisFactorComponent, _tempEvents.OnTemperatureChangeEvent>(OnTemperatureChange);
         SubscribeLocalEvent<CryostasisFactorComponent, GetMetabolicMultiplierEvent>(OnGetMetabolicMultiplier);
     }
 

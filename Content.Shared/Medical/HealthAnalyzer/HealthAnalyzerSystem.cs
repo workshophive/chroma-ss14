@@ -27,7 +27,7 @@ public abstract partial class HealthAnalyzerSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
-    [Dependency] private EntityQuery<BloodstreamComponent> _bloodstreamQuery;
+    [Dependency] private EntityQuery<SharedBloodstreamComponent> _bloodstreamQuery;
     [Dependency] private EntityQuery<MobStateComponent> _mobStateQuery;
     [Dependency] private EntityQuery<TransformComponent> _transformQuery;
     [Dependency] private EntityQuery<UnrevivableComponent> _unrevivableQuery;

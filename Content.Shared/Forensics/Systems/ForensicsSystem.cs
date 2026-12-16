@@ -61,14 +61,14 @@ public sealed partial class ForensicsSystem : EntitySystem
         ApplyEvidence(ent.Owner, args.Other);
     }
 
-    [SubscribeLocalEvent(after: [typeof(BloodstreamSystem)])]
+    [SubscribeLocalEvent(after: [typeof(SharedBloodstreamSystem)])]
     private void OnFingerprintInit(Entity<FingerprintComponent> ent, ref MapInitEvent args)
     {
         if (ent.Comp.Fingerprint == null)
             RandomizeFingerprint((ent.Owner, ent.Comp));
     }
 
-    [SubscribeLocalEvent(after: [typeof(BloodstreamSystem)])]
+    [SubscribeLocalEvent(after: [typeof(SharedBloodstreamSystem)])]
     private void OnDNAInit(Entity<DnaComponent> ent, ref MapInitEvent args)
     {
         if (ent.Comp.DNA == null)

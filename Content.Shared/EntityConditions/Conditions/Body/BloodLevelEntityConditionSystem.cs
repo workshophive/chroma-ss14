@@ -10,7 +10,7 @@ namespace Content.Shared.EntityConditions.Conditions.Body;
 /// <inheritdoc cref="EntityConditionSystem{T, TCondition}"/>
 public sealed partial class BloodLevelEntityConditionSystem : EntityConditionSystem<BloodstreamComponent, BloodLevelCondition>
 {
-    [Dependency] private BloodstreamSystem _bloodstream = default!;
+    [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
 
     protected override void Condition(Entity<BloodstreamComponent> entity, ref EntityConditionEvent<BloodLevelCondition> args)
     {

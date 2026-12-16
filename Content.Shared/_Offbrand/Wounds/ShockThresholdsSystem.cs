@@ -19,7 +19,7 @@ public sealed partial class ShockThresholdsSystem : EntitySystem
 
         SubscribeLocalEvent<ShockThresholdsComponent, AfterShockChangeEvent>(OnAfterShockChange);
         SubscribeLocalEvent<ShockThresholdsComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<ShockThresholdsComponent, UpdateMobStateEvent>(OnUpdateMobState);
+        SubscribeLocalEvent<ShockThresholdsComponent, UpdateMobState>(OnUpdateMobState);
     }
 
     private void OnShutdown(Entity<ShockThresholdsComponent> ent, ref ComponentShutdown args)
@@ -72,7 +72,7 @@ public sealed partial class ShockThresholdsSystem : EntitySystem
         return ent.Comp.CurrentThresholdState == ent.Comp.Thresholds.Last().Value;
     }
 
-    private void OnUpdateMobState(Entity<ShockThresholdsComponent> ent, ref UpdateMobStateEvent args)
+    private void OnUpdateMobState(Entity<ShockThresholdsComponent> ent, ref UpdateMobState args)
     {
         args.State = ThresholdHelpers.Max(ent.Comp.CurrentMobState, args.State);
 

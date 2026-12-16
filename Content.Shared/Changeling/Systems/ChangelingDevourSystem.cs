@@ -25,7 +25,7 @@ namespace Content.Shared.Changeling.Systems;
 
 public sealed partial class ChangelingDevourSystem : EntitySystem
 {
-    [Dependency] private BloodstreamSystem _bloodstream = default!;
+    [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
     [Dependency] private INetManager _net = default!;

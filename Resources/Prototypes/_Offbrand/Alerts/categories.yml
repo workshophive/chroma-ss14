@@ -1,0 +1,11 @@
+- type: alertCategory
+  id: Pain
+
+- type: alertCategory
+  id: BrainDamage
+
+- type: alertCategory
+  id: BrainOxygen
+
+- type: alertCategory
+  id: LungDamage

@@ -89,7 +89,7 @@ public sealed partial class CrewMonitoringWindow : FancyWindow
                 if (existingSensor.Coordinates != null && sensor.Coordinates == null)
                     continue;
 
-                if (existingSensor.DamagePercentage != null && sensor.DamagePercentage == null)
+                if (existingSensor.VitalsData != null && sensor.VitalsData == null)
                     continue;
             }
 
@@ -237,16 +237,18 @@ public sealed partial class CrewMonitoringWindow : FancyWindow
                 specifier = new SpriteSpecifier.Rsi(new ResPath("Interface/Alerts/human_crew_monitoring.rsi"), "dead");
             }
 
-            else if (sensor.DamagePercentage != null)
-            {
-                var index = MathF.Round(4f * sensor.DamagePercentage.Value);
-
-                if (index >= 5)
-                    specifier = new SpriteSpecifier.Rsi(new ResPath("Interface/Alerts/human_crew_monitoring.rsi"), "critical");
-
-                else
-                    specifier = new SpriteSpecifier.Rsi(new ResPath("Interface/Alerts/human_crew_monitoring.rsi"), "health" + index);
-            }
+            // Begin Offbrand Removals
+            // else if (sensor.DamagePercentage != null)
+            // {
+            //    var index = MathF.Round(4f * sensor.DamagePercentage.Value);
+            //
+            //    if (index >= 5)
+            //        specifier = new SpriteSpecifier.Rsi(new ResPath("Interface/Alerts/human_crew_monitoring.rsi"), "critical");
+            //
+            //      else
+            //        specifier = new SpriteSpecifier.Rsi(new ResPath("Interface/Alerts/human_crew_monitoring.rsi"), "health" + index);
+            // }
+            // End Offbrand Removals
 
             // Status icon
             var statusIcon = new AnimatedTextureRect

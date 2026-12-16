@@ -3,24 +3,23 @@ using Content.Shared.Body.Events;
 using Content.Shared.Medical.Cryogenics;
 using Content.Shared.Metabolism;
 using Content.Shared.Temperature.Components;
-using Content.Shared.Temperature.Systems;
+using Content.Shared.Temperature;
 
 namespace Content.Shared._Offbrand.Wounds;
 
 public sealed partial class CryostasisFactorSystem : EntitySystem
 {
     [Dependency] private MetabolizerSystem _metabolizer = default!;
-    [Dependency] private SharedTemperatureSystem _tempSys = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<CryostasisFactorComponent, _tempSys.OnTemperatureChanged>(OnTemperatureChange);
+        SubscribeLocalEvent<CryostasisFactorComponent, TemperatureChangedEvent>(OnTemperatureChange);
         SubscribeLocalEvent<CryostasisFactorComponent, GetMetabolicMultiplierEvent>(OnGetMetabolicMultiplier);
     }
 
-    private void OnTemperatureChange(Entity<CryostasisFactorComponent> ent, ref OnTemperatureChanged args)
+    private void OnTemperatureChange(Entity<CryostasisFactorComponent> ent, ref TemperatureChangedEvent args)
     {
         _metabolizer.UpdateMetabolicMultiplier(ent);
     }
@@ -30,6 +29,6 @@ public sealed partial class CryostasisFactorSystem : EntitySystem
         if (!TryComp<TemperatureComponent>(ent, out var temp))
             return;
 
-        args.Multiplier *= Math.Max(ent.Comp.TemperatureCoefficient * temp.CurrentTemperature + ent.Comp.TemperatureConstant, 1);
+        args.Multiplier *= Math.Max(ent.Comp.TemperatureCoefficient * temp.Temperature + ent.Comp.TemperatureConstant, 1);
     }
 }

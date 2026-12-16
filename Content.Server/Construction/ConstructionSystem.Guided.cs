@@ -173,8 +173,11 @@ namespace Content.Server.Construction
                 // Initial construction header.
                 new()
                 {
-                    Localization = construction.Type == ConstructionType.Structure
-                        ? "construction-presenter-to-build" : "construction-presenter-to-craft",
+                    Localization = construction.Type switch {
+                        ConstructionType.Structure => "construction-presenter-to-build",
+                        ConstructionType.NodeToNode => "construction-presenter-to-node-to-node", // Offbrand
+                        _ => "construction-presenter-to-craft",
+                    },
                     EntryNumber = step,
                 }
             };
@@ -191,7 +194,7 @@ namespace Content.Server.Construction
                     return null;
 
                 // First steps are handled specially.
-                if (step == 1)
+                if (step == 1 && construction.Type != ConstructionType.NodeToNode) // Offbrand
                 {
                     foreach (var graphStep in edge.Steps)
                     {

@@ -105,7 +105,7 @@ public sealed partial class VisualBodySystem : SharedVisualBodySystem
         // End Offbrand
     }
 
-    public void ApplyVisual(Entity<VisualOrganComponent> ent, EntityUid target)
+    public void ApplyVisual(Entity<VisualOrganComponent?> ent, EntityUid target)
     {
         if (!Resolve(ent, ref ent.Comp, false))
             return;

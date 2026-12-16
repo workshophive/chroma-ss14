@@ -177,7 +177,7 @@ namespace Content.Client.Examine
                            displayTarget != entity && HasComp<Content.Shared.Body.BodyComponent>(displayTarget);
 
             _examinedEntity = entity;
-            OpenTooltip(player.Value, displayTarget, ev.CenterAtCursor, ev.OpenAtOldTooltip, ev.KnowTarget, showBody, ev.Pinnable); // Offbrand
+            OpenTooltip(player.Value, displayTarget, ev.CenterAtCursor, ev.OpenAtOldTooltip, ev.KnowTarget, showBody); // Offbrand
             // End Offbrand - separate body focus
             UpdateTooltipInfo(player.Value, entity, ev.Message, ev.Verbs, getVerbs: false);
         }
@@ -380,8 +380,6 @@ namespace Content.Client.Examine
                 totalVerbs.UnionWith(verbs);
             }
 
-            _examineTooltipOpen?.CloseOnClick = !_examineTooltipPinned ?? true; // Offbrand - Pinnable examine
-
             // Begin Offbrand - BUIs in examine
             var embeddedUserInterfaceBox = new BoxContainer
             {
@@ -519,7 +517,7 @@ namespace Content.Client.Examine
 
             // Begin Offbrand - separate body focus
             _examinedEntity = entity;
-            OpenTooltip(playerEnt.Value, focusTarget, centeredOnCursor, openAtOldTooltip, showBody: showBody); // Offbrand - Pinnable examine
+            OpenTooltip(playerEnt.Value, focusTarget, centeredOnCursor, openAtOldTooltip, showBody: showBody);
             // End Offbrand - separate body focus
 
             // Always update tooltip info from client first.

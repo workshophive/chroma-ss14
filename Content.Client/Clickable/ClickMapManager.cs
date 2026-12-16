@@ -95,7 +95,7 @@ namespace Content.Client.Clickable
             return SampleClickMap(rsiData.ClickMap, pos, rsi.Size, offset, clickRadius);
         }
 
-        private static bool SampleClickMap(ClickMap map, Vector2i pos, Vector2i bounds, Vector2i offset)
+        private static bool SampleClickMap(ClickMap map, Vector2i pos, Vector2i bounds, Vector2i offset, int clickRadius)
         {
             var (width, height) = bounds;
             var (px, py) = pos;
